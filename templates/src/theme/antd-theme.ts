@@ -26,11 +26,9 @@ function readCssColor(name: string): string {
 }
 
 export function buildTheme(mode: ThemeMode, density: DensityMode): ThemeConfig {
-  // 先切 data-theme，保证下面读到的是当前模式的 L2 语义色（暗色/亮色各一套）
-  if (typeof document !== 'undefined') {
-    document.documentElement.dataset.theme = mode;
-  }
-
+  // 纯函数：不再写 document.documentElement.dataset.theme。
+  // 属性由调用方在 useLayoutEffect 里先落好（见 App.tsx），这里只读当前已生效的语义色。
+  // 写在这里会变成渲染期 DOM 副作用（违反 R14），并发渲染下会读到不匹配的模式。
   const surface = readCssColor('--color-surface');
   const background = readCssColor('--color-bg');
 

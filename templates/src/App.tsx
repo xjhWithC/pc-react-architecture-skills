@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { App as AntdApp, ConfigProvider } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
-import { useEffect, useMemo } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { RouterProvider } from 'react-router-dom';
 
 import { isAuthError, isBizError } from '@/api/errors';
@@ -35,12 +35,17 @@ const queryClient = new QueryClient({
 export default function App() {
   const theme = useUiStore((state) => state.theme);
   const density = useUiStore((state) => state.density);
-  const antdTheme = useMemo(() => buildTheme(theme, density), [theme, density]);
+  // 首帧用当前 store 值构建（index.html 的内联脚本已经把 data-theme 落到 html 上，读写一致）
+  const [antdTheme, setAntdTheme] = useState<ReturnType<typeof buildTheme>>(() => buildTheme(theme, density));
 
-  // AntD 5 的暗色是 algorithm + html[data-theme] 两件事：前者管组件，后者管我们的 CSS 变量
-  useEffect(() => {
+  // AntD 5 的暗色是 algorithm + html[data-theme] 两件事：前者管组件，后者管我们的 CSS 变量。
+  // 顺序很重要：**先**把 data-theme 落到 html（CSS 变量才切到目标模式），**再**读语义色构建 token。
+  // 这一步必须放在 useLayoutEffect（绘制前同步执行），不能用渲染期副作用，
+  // 否则并发渲染被丢弃/重放时会出现"CSS 变量已变暗、AntD 组件还是亮的"。
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-  }, [theme]);
+    setAntdTheme(buildTheme(theme, density));
+  }, [theme, density]);
 
   return (
     <ConfigProvider locale={zhCN} theme={antdTheme}>
