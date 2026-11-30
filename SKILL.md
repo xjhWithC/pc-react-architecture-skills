@@ -267,7 +267,7 @@ src/
 | G3 分层 | `pnpm depcruise` | 无"下层依赖上层" |
 | G4 token | `node scripts/check-tokens.mjs` | 组件里 0 处裸色值/裸间距 |
 | G5 路由 | `node scripts/check-routes.mjs` | 每条路由有 `handle.title` 与 `handle.perm` |
-| G6 单测 | `pnpm test --coverage` | 基础层/能力层行覆盖 ≥70% |
+| G6 单测 | `pnpm test`（覆盖率走 `pnpm test:coverage`，可选） | 全绿；覆盖率只卡**基础层/能力层**（`api`/`shared`/`stores`/`*/hooks.ts`）行覆盖 ≥70%，阈值在 `vitest.config.ts` 的 `coverage.thresholds`。默认 `pnpm test` 不带 `--coverage`——新工程测试少，一上来卡阈值只会逼人删门禁 |
 | G7 E2E | `pnpm e2e` | 登录 → 列表 → 表单 → 权限 四条主链路绿 |
 | G8 体积 | `node scripts/check-size.mjs` | 首屏 JS gzip ≤ 250KB |
 
