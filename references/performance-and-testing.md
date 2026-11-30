@@ -71,6 +71,9 @@ build: {
 }
 ```
 
+> 上面是 **RR6** 的写法。RR7 起 `react-router-dom` 并入 `react-router`：chunk 里改成 `'react-router'`，
+> 且 `RouterProvider` 要从 `react-router/dom` 深导入（见 `pitfalls.md §I`）。
+
 **陷阱**：`manualChunks` 把 `antd` 单独分组后，首屏仍要加载它（因为壳用到）——
 真正省首屏的是"页面懒加载"，不是"库分组"。库分组省的是**缓存命中率**。
 

@@ -89,6 +89,24 @@
 
 ---
 
+## I. 版本线（React 19 / React Router 7 / Vite 7）
+
+> 本包的模板与门禁是在 **React 18 + RR6 + Vite 6** 上验证的（见 `SKILL.md` 技术栈基线）。
+> 下面这些是 2024-11～2025-06 已发布的更新线：生态可用，但**本包未覆盖**。
+> 要上就自己重跑模板 + 全套门禁，别指望本包的判据替你兜底。
+
+| 变更 | 事实 | 迁移动作 |
+|---|---|---|
+| React 19 | 2024-12-05 发布（[CHANGELOG](https://github.com/facebook/react/releases/tag/v19.0.0)） | `ref` 可直接当 prop，不再需要 `forwardRef`；`use()` 可读 Promise/Context；`element.ref` 已废弃（读它会告警） |
+| React Router v7 | 2024-11-21 发布：`react-router-dom` / `@remix-run/react` / `@remix-run/router` 全部并入 `react-router`（v7 仍发布 `react-router-dom` 作为再导出，便于迁移） | 依赖只留 `react-router`；`RouterProvider` / `HydratedRouter` 改从 `react-router/dom` 深导入；本包模板仍是 RR6 的 `react-router-dom` 写法 |
+| Vite 7 | 2025-06-24 发布（[公告](https://vite.dev/blog/announcing-vite7)） | 默认 browser target 改为 baseline-widely-available；Node 版本要求提高，升级前先看 `engines` |
+
+**判据（要说清，否则容易误以为有兜底）**：本包**没有**版本门禁——`check_stack` 是 Vue 包的东西。
+所以升大版本不会被拦：既意味着自由，也意味着没有安全网。
+唯一相关的是 `check_deps` 的 D3，它只要求"路由器依赖存在"，**RR6 的 `react-router-dom` 与 RR7 的 `react-router` 都认**
+（写死其中一个会把另一条线的工程误判成缺依赖，所以做成了二选一）。
+升级之后请自己重跑模板 + 全套门禁，不要为了变绿去改判据。
+
 ## 兜底三问（评审时挨个问）
 
 1. **这个状态刷新后该不该还在？** 该 → 进 URL。

@@ -51,7 +51,10 @@ const BANNED = {
   vue: 'React 工程不引入 Vue',
 };
 
-const REQUIRED_DEPS = ['react', 'react-dom', 'react-router-dom', '@tanstack/react-query', 'zustand', 'antd', 'axios', 'dayjs'];
+/* 路由依赖二选一：RR6 是 react-router-dom，RR7 起并入 react-router（见 pitfalls §I）。
+   写死其中一个会把另一条线的工程误判成"缺依赖"。 */
+const REQUIRED_DEPS = ['react', 'react-dom', '@tanstack/react-query', 'zustand', 'antd', 'axios', 'dayjs'];
+const ROUTER_ALTERNATIVES = ['react-router-dom', 'react-router'];
 
 const pkg = JSON.parse(readFileSync(PKG, 'utf8').replace(/^\uFEFF/, ''));
 const declared = { ...(pkg.dependencies ?? {}), ...(pkg.devDependencies ?? {}) };
@@ -66,6 +69,10 @@ for (const name of Object.keys(declared)) {
 /* D3 */
 for (const name of REQUIRED_DEPS) {
   if (!declared[name]) at('package.json', 'D3', `缺少必需运行时依赖 ${name}`);
+}
+if (!ROUTER_ALTERNATIVES.some((name) => declared[name])) {
+  at('package.json', 'D3',
+    `缺少路由依赖：需要 ${ROUTER_ALTERNATIVES.join(' 或 ')}（RR6 用 react-router-dom，RR7 起并入 react-router）`);
 }
 
 /* D2 */
