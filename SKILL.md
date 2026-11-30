@@ -13,6 +13,13 @@ version: 2.0.0
 **怎么用**：本文件 = 总纲（每次加载）；细节在 `references/` 分册（用到再读）。
 审查别人代码时，用 `CHECKLIST.md` 做共同判据；结论必须指到文件与行号。
 
+## 什么时候不要用
+
+- **Vue 工程**：本包按 React 的渲染模型重建，不是把 Vue 规则翻译一遍；跨栈先走 `arch-router`。
+- **桌面客户端 / 移动端 / 小程序**：只覆盖 PC 浏览器（登录后后台 + 门户），其它端单独立项。
+- **需要 SSR / 流式渲染**：模板与门禁按 Vite + SPA 组织（`index.html` + `vite.config.ts`）；上 SSR 前先确认 `references/architecture.md` 是否覆盖，未覆盖的部分不要套本包判据。
+- **不用 Ant Design 5 的设计体系**：主题、外壳尺度与 token 判据都基于 AntD5，换体系要先换 `references/ui-and-tokens.md` 的取值来源。
+
 ## v2.0 可执行层（跨机器可复现）
 
 规则之外，本包自带**模板 + 脚手架 + 门禁 + 动作手册**，复制到任意电脑即可从零生成一个能 `pnpm dev` 跑起来、`pnpm check` 全绿的工程（默认 mock 模式，不依赖后端）：
@@ -266,3 +273,9 @@ src/
 
 > 门禁必须"能被证明会红"：每个脚本配一条 `selftest` 反例，否则它只是提示词。
 > v2.0 生成工程自带 `scripts/gates/{check_tokens,check_routes,check_structure,check_deps,check_size,check_all,selftest}.mjs` 与 `.dependency-cruiser.cjs`；`pnpm check` 聚合 typecheck/lint/test/静态门禁，`node scripts/gates/selftest.mjs` 证明每条门禁会红。
+
+## 与其他技能的关系
+
+- 不确定该用哪个包：先走 `arch-router`，跨栈任务按它给的顺序加载，**不要并行读两本**。
+- 从零生成骨架并跑到第一道门禁：`arch-scaffold`。
+- 评审现有工程：`arch-review`——它把本包的分册并行分给子代理，比顺序读便宜。
