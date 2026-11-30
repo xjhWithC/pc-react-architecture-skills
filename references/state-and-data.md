@@ -52,7 +52,6 @@ const queryClient = new QueryClient({
       },
       refetchOnWindowFocus: false, // 中后台默认关（避免填表时被刷掉）
       refetchOnReconnect: true,
-      placeholderData: keepPreviousData, // 翻页不闪白
     },
     mutations: { retry: 0 },
   },
@@ -63,7 +62,7 @@ const queryClient = new QueryClient({
 |---|---|---|
 | `staleTime` | 列表 30s / 字典 10min / 详情 60s | 太短=每次切页都请求；太长=看到旧数据 |
 | `retry` | 业务错不重试，网络错 2 次 | 业务错重试只会放大错误 |
-| `placeholderData` | `keepPreviousData` | 翻页时保持旧数据，避免表格闪空 |
+| `placeholderData` | **只在列表 hook 里**设 `keepPreviousData` | 翻页时保持旧数据，避免表格闪空。**绝不能进全局 `defaultOptions`**：它的语义是"同一个 observer 换 key 时继续展示上一个 key 的 data"，详情/编辑页从 `/policy/1` 切到 `/policy/2` 时会渲染 1 号记录且 `isPending` 为 false，用户会对着 A 的数据点保存/删除 |
 | `refetchOnWindowFocus` | `false` | 中后台表单多，焦点回来重取会打断填写 |
 
 ---

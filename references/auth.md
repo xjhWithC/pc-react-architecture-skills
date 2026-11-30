@@ -51,7 +51,9 @@
 
 **标准组合**：
 - `accessToken`：内存（`sessionStore`），**不落盘**，有效期 30 分钟；
-- `refreshToken`：后端 `Set-Cookie`，`HttpOnly` + `SameSite=Lax` + `path=/api/auth`；
+- `refreshToken`：后端 `Set-Cookie`，`HttpOnly` + `SameSite=Lax` + `path=/api`；
+  **path 必须覆盖真实的刷新地址**：模板的 `VITE_API_BASE_URL=/api/v1` + `/auth/refresh` 实际落在
+  `/api/v1/auth/refresh`，写成 `path=/api/auth` 浏览器根本不回传 Cookie，表现为"每次刷新页面都掉登录"；
 - 刷新页面时：内存清空 → 先调 `/auth/refresh`（凭 Cookie）拿新 access → 再渲染路由；
 - 这个"续期"过程要有**全屏 loading**，不要闪登录页（否则用户以为掉线了）。
 
