@@ -1,9 +1,15 @@
 import { create } from 'zustand';
 
 export type TabItem = {
-  /** key = pathname + search（筛选不同算两个标签，标题取路由 handle.title） */
+  /**
+   * key = pathname：**一条路由一个标签**。
+   * 不要让 key 含 search —— 否则「筛选用 replace（不污染历史）」会被抵消：
+   * search 一变 key 就变，照样新开一个标签，10 条上限一到就把用户正在用的标签挤掉。
+   */
   key: string;
   title: string;
+  /** 该标签最后一次的 query。切回标签时用它还原筛选，避免"切回来筛选全丢"。 */
+  search: string;
 };
 
 /** 多标签上限：没有上限 = 内存单调增长，开一天浏览器就卡死（R7 / 坑 #6） */
@@ -27,7 +33,9 @@ export const useTabsStore = create<TabsState>()((set, get) => ({
   openTab: (tab) => {
     const { tabs } = get();
     const exists = tabs.some((item) => item.key === tab.key);
-    const activated = exists ? tabs.map((item) => (item.key === tab.key ? { ...item, title: tab.title } : item)) : [...tabs, tab];
+    const activated = exists
+      ? tabs.map((item) => (item.key === tab.key ? { ...item, title: tab.title, search: tab.search } : item))
+      : [...tabs, tab];
     // LRU：最近激活的放末尾；超限时从头部关（最多关到只剩当前标签）
     const index = activated.findIndex((item) => item.key === tab.key);
     const [active] = activated.splice(index, 1);
