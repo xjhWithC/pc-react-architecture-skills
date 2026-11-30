@@ -1,0 +1,26 @@
+# ---- 依赖与产物 ----
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.vite/
+
+# ---- 本地环境 ----
+.env.local
+.env.*.local
+*.local
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ---- 日志 ----
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 注意：pnpm-lock.yaml 必须提交（锁文件是版本纪律的一部分，不要 gitignore）

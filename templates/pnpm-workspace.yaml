@@ -1,0 +1,18 @@
+# pnpm 11 起，项目级设置从 package.json 的 "pnpm" 字段迁移到本文件（即使不是 monorepo 也用它）。
+# pnpm 9 要求本文件里的 packages 非空，所以单应用也声明根包；pnpm 10/11 同样兼容。
+packages:
+  - '.'
+
+# 允许安装脚本的依赖：esbuild 是 Vite 的构建器；msw 的 postinstall 只做本地完整性检查。
+# pnpm 11 用 allowBuilds（显式 true/false），pnpm 10 用 onlyBuiltDependencies；两个都写以兼容。
+allowBuilds:
+  esbuild: true
+  msw: true
+onlyBuiltDependencies:
+  - esbuild
+  - msw
+
+# 供应链防投毒：pnpm 11 默认拒绝安装"太新"（< 24h）的版本。模板钉的是已发布较久的精确版本；
+# 若你升级依赖后遇到 ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION，等一天，或把**精确版本**加进下面名单：
+# minimumReleaseAgeExclude:
+#   - some-package@1.2.3

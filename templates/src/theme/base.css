@@ -1,0 +1,230 @@
+/* ============================================================================
+   全局基础样式：reset + 外壳尺寸类 + 页面容器类 + 可访问性底线。
+   页面不自己写 padding/margin（由 PageContainer 统一），这里只定义壳与容器。
+   本文件禁止裸色值/裸字号（check_tokens 只放行 theme/tokens.css），一律用 L2 变量。
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 焦点必须可见：键盘用户靠它定位；不要写 outline: none 而无替代 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 细滚动条：表格横向滚动时更耐看 */
+*::-webkit-scrollbar {
+  width: var(--space-2);
+  height: var(--space-2);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── 外壳 ──────────────────────────────────────────────────────────────── */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* 侧栏：展开 232 / 折叠 64（尺度来自 tokens.css，不在这里写死像素） */
+.app-sider {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--shell-sider-width);
+  background: var(--color-surface);
+  border-inline-end: 1px solid var(--color-border);
+  transition: width var(--duration-base) ease;
+}
+
+.app-sider--collapsed {
+  width: var(--shell-sider-collapsed-width);
+}
+
+.app-sider__menu {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--shell-header-height);
+  padding: 0 var(--space-4);
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-logo__mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  color: var(--color-surface);
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.app-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--shell-header-height);
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__left,
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.app-tabs {
+  height: var(--shell-tabs-height);
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-content {
+  padding: var(--shell-content-padding);
+  overflow: auto;
+}
+
+/* ── 页面壳（PageContainer 使用）────────────────────────────────────────── */
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.page-container--narrow {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.page-container__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.page-container__title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  line-height: 1.3;
+}
+
+.page-container__subtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-hint);
+}
+
+.page-container__extra {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* ── 登录页 ────────────────────────────────────────────────────────────── */
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: var(--space-6);
+  background: var(--color-bg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-display);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.login-subtitle {
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-hint);
+  text-align: center;
+}
+
+/* ── 打印 ──────────────────────────────────────────────────────────────── */
+
+@media print {
+  .app-header,
+  .app-tabs,
+  .ant-layout-sider {
+    display: none;
+  }
+}

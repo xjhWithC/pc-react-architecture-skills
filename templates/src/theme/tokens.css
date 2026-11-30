@@ -1,0 +1,89 @@
+/* ============================================================================
+   token 三层（唯一允许出现裸值的地方）
+   L1 原始值：只有 L2 引用，页面/组件禁止直接用 --c-* / --space-*
+   L2 语义：页面与业务组件只许用这一层
+   L3 组件 token：AntD ConfigProvider.theme.token（见 theme/antd-theme.ts，运行时把 L2 解析成真实色值）
+   暗色只改 L2，不写第二套组件；品牌色只改 L1 一处。
+   ============================================================================ */
+
+:root {
+  /* L1 原始色板 */
+  --c-blue-600: #1677ff;
+  --c-red-500: #ff4d4f;
+  --c-gold-500: #faad14;
+  --c-green-500: #52c41a;
+  --c-slate-950: #0b1020;
+  --c-slate-900: #0f172a;
+  --c-slate-800: #1f2937;
+  --c-slate-500: #64748b;
+  --c-slate-400: #94a3b8;
+  --c-slate-200: #e5e7eb;
+  --c-slate-100: #f1f5f9;
+  --c-slate-50: #f5f7fa;
+  --c-white: #ffffff;
+
+  /* L1 间距刻度（8 的倍数，4 用于紧凑场景；禁止 13px 这类非刻度值） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* L1 字号刻度 */
+  --font-size-hint: 12px;
+  --font-size-body: 14px;
+  --font-size-subtitle: 16px;
+  --font-size-title: 20px;
+  --font-size-display: 24px;
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+
+  /* L1 圆角 */
+  --radius-base-sm: 4px;
+  --radius-base-md: 6px;
+  --radius-base-card: 8px;
+
+  /* L1 外壳尺度（与 references/ui-and-tokens.md §4 一致） */
+  --size-sider-expanded: 232px;
+  --size-sider-collapsed: 64px;
+  --size-header: 56px;
+  --size-tabs: 40px;
+  --duration-base: 0.2s;
+  --z-header: 100;
+  --z-mask: 1000;
+}
+
+:root,
+[data-theme='light'] {
+  /* L2 语义：页面与业务组件只用这一层 */
+  --color-primary: var(--c-blue-600);
+  --color-danger: var(--c-red-500);
+  --color-warning: var(--c-gold-500);
+  --color-success: var(--c-green-500);
+  --color-text: var(--c-slate-900);
+  --color-text-secondary: var(--c-slate-500);
+  --color-bg: var(--c-slate-50);
+  --color-surface: var(--c-white);
+  --color-border: var(--c-slate-200);
+  --color-mask: var(--c-slate-900);
+
+  --radius-sm: var(--radius-base-sm);
+  --radius-md: var(--radius-base-md);
+  --radius-card: var(--radius-base-card);
+
+  --shell-sider-width: var(--size-sider-expanded);
+  --shell-sider-collapsed-width: var(--size-sider-collapsed);
+  --shell-header-height: var(--size-header);
+  --shell-tabs-height: var(--size-tabs);
+  --shell-content-padding: var(--space-4) var(--space-6);
+}
+
+[data-theme='dark'] {
+  --color-text: var(--c-slate-100);
+  --color-text-secondary: var(--c-slate-400);
+  --color-bg: var(--c-slate-950);
+  --color-surface: var(--c-slate-900);
+  --color-border: var(--c-slate-800);
+  --color-mask: var(--c-slate-950);
+}
