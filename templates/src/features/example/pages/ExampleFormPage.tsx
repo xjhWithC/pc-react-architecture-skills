@@ -60,9 +60,11 @@ export default function ExampleFormPage() {
   }, [blockerState, markDirty, modal, proceed, reset]);
 
   // R11：离开确认之二 —— 刷新/关闭浏览器标签
+  // 依赖必须为空，且**不能在 effect 里提前 return**：首次挂载时 dirtyRef 还是 false，
+  // 提前 return 会让监听器永远注册不上（真实缺陷）。脏不脏在 handler 里读。
   useEffect(() => {
-    if (!dirtyRef.current) return;
     const handleBeforeUnload = (event: BeforeUnloadEvent): void => {
+      if (!dirtyRef.current) return;
       event.preventDefault();
       event.returnValue = '';
     };
