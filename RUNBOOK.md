@@ -13,7 +13,7 @@
 
 | 名称 | 含义 | 本技能实测值 |
 |---|---|---|
-| **技能目录** | 本技能包所在目录（`scaffold.mjs` / `doctor.mjs` / `templates/` 在这里） | `~/.agents/skills/pc-react-architecture`（或 `~/.agents/skills/pc-react-architecture`） |
+| **技能目录** | 本技能包所在目录（`scaffold.mjs` / `doctor.mjs` / `templates/` 在这里） | `~/.agents/skills/pc-react-architecture`（或工程内 `skills/pc-react-architecture`） |
 | **生成工程目录** | scaffold 的 `--dir` 目标（真正的 React 工程） | 例：`~/work/demo-console` |
 | 相对路径基准 | `--dir` 相对**当前工作目录**，不是相对技能目录 | 在工程根执行 `node skills/pc-react-architecture/scripts/scaffold.mjs --dir .scratch/demo` |
 
